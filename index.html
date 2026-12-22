@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skytoy: weather you can play with</title><meta name="description" content="A 3D weather toy for iPhone and iPad. Spin it, squash it, and see when it will rain."><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta property="og:title" content="Skytoy: weather you can play with"><meta property="og:description" content="A 3D weather toy for iPhone and iPad. Spin it, squash it, and see when it will rain."><meta property="og:image" content="https://taipham1803.github.io/skytoy-releases/img/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css">
+<style>
+.hero{background:linear-gradient(var(--top),var(--bottom));transition:background .5s;overflow:hidden}
+.heroin{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center;max-width:1120px;margin:0 auto;padding:6px 24px 26px}
+.hero h1{font-size:clamp(46px,6.6vw,84px)}
+.hero p{font-size:20px;margin:18px 0 26px;max-width:26em}
+.toy{position:relative;aspect-ratio:1000/1180;max-height:660px;width:100%;touch-action:manipulation;cursor:pointer;background:none;border:0;padding:0}
+.toy img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s,transform .7s cubic-bezier(.3,1.9,.5,1)}
+.toy img.off{opacity:0;transform:rotate(-7deg) scale(.86)}
+.toy.poke img{animation:poke .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes poke{25%{transform:scale(1.07,.9)}60%{transform:scale(.97,1.04)}}
+.racks{max-width:1120px;margin:0 auto;padding:0 0 30px}
+.rack{display:flex;gap:10px;overflow-x:auto;padding:10px 24px 14px;scrollbar-width:thin}
+.chip{flex:0 0 auto;width:92px;border:0;border-radius:22px;padding:8px 4px 9px;font:inherit;font-size:13.5px;font-weight:850;cursor:pointer;color:var(--c);background:linear-gradient(var(--a),var(--b));box-shadow:0 0 0 2px #ffffff55;transition:transform .3s cubic-bezier(.3,1.9,.5,1)}
+.chip img{width:68px;height:80px;object-fit:contain;display:block;margin:0 auto 2px}
+.chip[aria-pressed=true]{transform:translateY(-5px);box-shadow:0 0 0 4px var(--ink)}
+.hero .tier{font-size:16px;max-width:none;margin:0;text-align:center;min-height:1.6em}
+section{padding:84px 0}
+.day{background:#15141a;color:#fff}
+.daygrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.frame{border-radius:44px;overflow:hidden;aspect-ratio:760/860;background:#56b4ee}.frame canvas{width:100%;height:100%;display:block}
+.day h2,.list h2,.price h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:18px}
+.time{font-size:27px;font-weight:950;margin-top:28px;min-height:2.4em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,#ffd88a,#ffc93d 30%,#6fa9e8 50%,#4a63d8 68%,#2c2f7a)}
+input[type=range]::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,#ffd88a,#ffc93d 30%,#6fa9e8 50%,#4a63d8 68%,#2c2f7a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;margin-top:-13px;border-radius:50%;background:#fff;border:9px solid #ff7a45}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:9px solid #ff7a45}
+.list{background:#fff;color:#15141a}
+.list dl{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 56px}
+.list dt{font-weight:950;font-size:23px;line-height:1.2}.list dd{margin:4px 0 0;color:#4c4a57}
+.film{background:#fff;padding-top:0}.film video{width:100%;border-radius:32px;display:block;background:#15141a}
+.price{background:#ffc93d;color:#15141a}
+.price .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.price h3{font-size:28px}.price b{display:block;font-size:19px;margin:6px 0 10px;font-weight:850}
+.plain{background:#fff;color:#15141a}.plain ul{padding-left:22px}.plain li{margin:8px 0;max-width:44em}.plain h2{font-size:34px;margin-bottom:12px}
+@media(max-width:820px){.heroin,.daygrid,.list dl,.price .cols{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.toy{max-height:440px;order:-1}.daygrid{gap:28px}section{padding:58px 0}.frame{border-radius:32px}}
+</style></head><body>
+<div class="hero"><header class="nav"><a href="./"><img src="img/icon.png" alt="" width="42" height="42"></a><a href="./">Skytoy</a><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></header>
+<div class="heroin"><div><h1>Weather you can play with</h1><p>Skytoy turns the forecast into a 3D toy for iPhone and iPad. Spin it. Squash the cloud. And see when to expect rain.</p><span class="btn" id="soon">Coming soon to the App Store</span></div>
+<button class="toy" id="toy" aria-label="Poke the toy"><img id="a" src="img/skin_sunny.webp" alt="A cloud and sun above the number 21 degrees, made of shiny plastic" width="800" height="944"><img id="b" class="off" alt=""></button></div>
+<div class="racks"><p class="tier" id="tier" aria-live="polite">Pick a skin. The whole page wears it.</p><div class="rack" id="rack" role="group" aria-label="Skins"></div></div></div>
+<main>
+<section class="day"><div class="wrap daygrid"><div class="frame"><canvas id="cv" width="760" height="860" role="img" aria-label="The toy at the chosen hour"></canvas></div><div><h2>Drag through your day</h2><p>Slide along the hours and the toy changes with the sky. Sun, rain, lightning, moon. This is the real thing from the app, so go ahead.</p><p class="time" id="time" aria-live="off"></p><input id="r" type="range" min="0" max="36" value="4" aria-label="Hour of the day"></div></div></section>
+<section class="list"><div class="wrap"><h2>A toy that tells the truth</h2><dl>
+<div><dt>One plain sentence</dt><dd>“Rain around 15:00, dry again by 17:00.” No decoding needed.</dd></div>
+<div><dt>Feels like, right up front</dt><dd>Under the temperature, with how it compares to yesterday.</dd></div>
+<div><dt>The best time outside</dt><dd>Skytoy finds the dry, mild hours with gentle sun and says why.</dd></div>
+<div><dt>Ten days, hour by hour</dt><dd>Rain, wind, clouds, UV and the moon each have their own toy to spin.</dd></div>
+<div><dt>Sounds that fit</dt><dd>Glass rings, plush sighs, rain falls. It respects your silent switch and never stops your music.</dd></div>
+<div><dt>A game inside</dt><dd>Catch suns, dodge lightning, collect 19 stickers.</dd></div>
+<div><dt>At home on iPad</dt><dd>Its own layout, upright and on its side.</dd></div>
+<div><dt>Easy on everyone</dt><dd>Larger text, VoiceOver, Reduce Motion and a quiet mode that saves battery.</dd></div>
+</dl></div></section>
+<!--FILM-->
+<section class="price"><div class="wrap"><h2>Free to use. Yours to dress up.</h2><div class="cols">
+<div><h3>Free</h3><b>$0, with ads</b><p>The full forecast, all alerts, 3 skins, the Now widget, the game and every app icon. Ads never sit on the main weather screen.</p></div>
+<div><h3>Pro</h3><b>$1.99 a month, $9.99 a year, or $24.99 once</b><p>9 more skins, every widget, unlimited places, wallpapers, no ads.</p></div>
+<div><h3>Signature skins</h3><b>$1.99 each, $4.99 for all 4</b><p>Aurora Glass, Liquid Gold, Plush and Brick City. Bought once, separate from Pro.</p></div>
+</div><p style="margin-top:26px;font-size:15px">US prices. Yours may differ by country.</p></div></section>
+<section class="plain"><div class="wrap"><h2>What it doesn’t do</h2><ul><li>No air quality, pollen or radar map.</li><li>Notifications can arrive late, because iOS decides when apps may refresh. In dangerous weather, follow your local authorities.</li><li>Next-hour rain only shows where Apple Weather offers it.</li></ul></div></section>
+</main><footer><p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="mailto:codedesigndev@gmail.com">codedesigndev@gmail.com</a></p><p>Forecast data from Apple Weather. <a href="https://weatherkit.apple.com/legal-attribution.html">Data sources</a></p></footer>
+<script>
+const S=[{"id":"clay","name":"Clay","tier":"free","top":"#ebdcc9","bottom":"#f6ede0","accent":"#e8663f","sun":"#f7b733","ink":"#15141a"},{"id":"ink","name":"Ink","tier":"free","top":"#f4f1ea","bottom":"#f4f1ea","accent":"#070708","sun":"#f0402c","ink":"#15141a"},{"id":"sunny","name":"Sunny","tier":"free","top":"#4fb4f2","bottom":"#a9e1ff","accent":"#ffffff","sun":"#ffc918","ink":"#15141a"},{"id":"jelly","name":"Jelly","tier":"pro","top":"#ffd9e8","bottom":"#fff1de","accent":"#ff3d7f","sun":"#ffb01f","ink":"#15141a"},{"id":"chrome","name":"Chrome","tier":"pro","top":"#aeb8c6","bottom":"#dde2e9","accent":"#e9edf2","sun":"#ffcb6b","ink":"#15141a"},{"id":"paper","name":"Paper","tier":"pro","top":"#bfe3d6","bottom":"#e6f4ea","accent":"#f4694f","sun":"#ffc64a","ink":"#15141a"},{"id":"neon","name":"Neon","tier":"pro","top":"#07060f","bottom":"#170a2c","accent":"#19f0d8","sun":"#ff8a2e","ink":"#ffffff"},{"id":"marble","name":"Marble","tier":"pro","top":"#d9d4cc","bottom":"#f3efe8","accent":"#f6f3ee","sun":"#d99a4e","ink":"#15141a"},{"id":"candy","name":"Candy","tier":"pro","top":"#a8ebdd","bottom":"#e3fbf1","accent":"#ff3b52","sun":"#ffc928","ink":"#15141a"},{"id":"blueprint","name":"Blueprint","tier":"pro","top":"#eaf1fa","bottom":"#f7fafe","accent":"#d5e3f6","sun":"#ffb3a0","ink":"#15141a"},{"id":"porcelain","name":"Porcelain","tier":"pro","top":"#c5d6e8","bottom":"#edf3f8","accent":"#fbfcfe","sun":"#e9b44a","ink":"#15141a"},{"id":"midnight","name":"Midnight","tier":"pro","top":"#020306","bottom":"#0c0f18","accent":"#93a3cc","sun":"#ff6a3d","ink":"#ffffff"},{"id":"aurora","name":"Aurora Glass","tier":"signature","top":"#060818","bottom":"#12183c","accent":"#7fa0ff","sun":"#ffc890","ink":"#ffffff"},{"id":"gold","name":"Liquid Gold","tier":"signature","top":"#f0e3ce","bottom":"#fbf5ea","accent":"#ffc04a","sun":"#ffb02a","ink":"#15141a"},{"id":"plush","name":"Plush","tier":"signature","top":"#f6c9b8","bottom":"#fde9dd","accent":"#5b8def","sun":"#ffc23a","ink":"#15141a"},{"id":"bricks","name":"Brick City","tier":"signature","top":"#7fcbef","bottom":"#cdebfa","accent":"#e3342b","sun":"#f6c927","ink":"#15141a"}];
+const $=i=>document.getElementById(i),root=document.documentElement.style;let on=$('a'),off=$('b');
+const L=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const con=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const T={free:'Free for everyone',pro:'Included in Pro',signature:'Signature skin, bought once'};
+function wear(s){for(const[k,v]of[['--top',s.top],['--bottom',s.bottom],['--ink',s.ink]])root.setProperty(k,v);const ac=con(s.accent,s.bottom)>=2?s.accent:s.sun;root.setProperty('--accent',ac);root.setProperty('--on',L(ac)>.18?'#15141a':'#fff');
+$('tier').textContent=s.name+' · '+T[s.tier];document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id==s.id));
+off.onload=()=>{on.classList.add('off');off.classList.remove('off');off.alt=s.name+' skin showing sun, cloud and 21 degrees';[on,off]=[off,on];off.onload=null};off.src='img/skin_'+s.id+'.webp'}
+for(const s of S){const b=document.createElement('button');b.className='chip';b.dataset.id=s.id;b.setAttribute('aria-pressed',s.id=='sunny');b.style.cssText=`--a:${s.top};--b:${s.bottom};--c:${s.ink}`;b.innerHTML=`<img loading="lazy" src="img/skin_${s.id}.webp" alt="" width="68" height="80">${s.name}`;b.onclick=()=>wear(s);$('rack').append(b)}
+{const s=S.find(s=>s.id=='sunny');for(const[k,v]of[['--top',s.top],['--bottom',s.bottom],['--ink',s.ink]])root.setProperty(k,v)}
+$('toy').onclick=()=>{const t=$('toy');t.classList.remove('poke');void t.offsetWidth;t.classList.add('poke')};
+const F=[],cx=$('cv').getContext('2d'),r=$('r');function draw(){const i=+r.value,h=6+i/2;const f=F[i];if(f&&f.complete&&f.naturalWidth)cx.drawImage(f,0,0);
+const say=h<10?'Sun behind a few clouds':h<14?'Clear and warm. Best time outside':h<15?'Clouds rolling in':h<17.5?'Rain':h<19.5?'Thunderstorm':h<20?'Rain easing off':h<21.5?'Dry again':'Calm night, clear moon';$('time').textContent=String(Math.floor(h)%24).padStart(2,'0')+(i%2?':30':':00')+' · '+say;r.setAttribute('aria-valuetext',$('time').textContent)}
+function load(){for(let i=0;i<37;i++){F[i]=new Image;F[i].onload=()=>{if(i==+r.value)draw()};F[i].src='img/day_'+String(i).padStart(2,'0')+'.jpg'}}
+r.oninput=draw;draw();new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'700px'}).observe($('cv'));
+</script></body></html>
